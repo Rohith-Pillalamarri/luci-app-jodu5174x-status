@@ -1,16 +1,16 @@
 #!/bin/sh
-# jodu5174x-save.sh
-# Writes one or more /etc/config/jodu5174x fields and commits once, run as
+# AOD311NK-save.sh
+# Writes one or more /etc/config/AOD311NK fields and commits once, run as
 # root via rpcd file-exec (so it doesn't depend on the uci ubus object's
 # commit/apply ACL scope, which needs broader permissions than the simple
-# config-scoped "uci":["jodu5174x"] ACL grant and has repeatedly caused
+# config-scoped "uci":["AOD311NK"] ACL grant and has repeatedly caused
 # "Access denied" errors).
 #
-# Usage: jodu5174x-save.sh <field1> <value1> [<field2> <value2> ...]
+# Usage: AOD311NK-save.sh <field1> <value1> [<field2> <value2> ...]
 #   field: host | username | password | enabled
 # Outputs: {"result":true} or {"result":false,"error":"..."}
 
-CFG="jodu5174x"
+CFG="AOD311NK"
 
 fail_json() {
 	printf '{"result":false,"error":"%s"}\n' "$1"

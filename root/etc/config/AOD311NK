@@ -1,0 +1,5 @@
+config AOD311NK 'main'
+	option host '10.100.200.1'
+	option username 'admin'
+	option enabled '1'
+	option password ''

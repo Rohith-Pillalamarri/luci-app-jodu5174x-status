@@ -22,27 +22,82 @@ return view.extend({
 		style.innerHTML = `
 			@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-			#cbi-jodu5174x {
+			#cbi-AOD311NK {
+				--sa-text: #1e293b;
+				--sa-heading: #0f172a;
+				--sa-muted: #64748b;
+				--sa-border: rgba(15, 23, 42, 0.16);
+				--sa-row-border: rgba(15, 23, 42, 0.1);
+				--sa-card-bg: rgba(255, 255, 255, 0.7);
+				--sa-accent: #0284c7;
+				--sa-accent-bg: rgba(2, 132, 199, 0.1);
+				--sa-accent-border: rgba(2, 132, 199, 0.3);
+				--sa-brand: #2563eb;
+				--sa-green: #16a34a;
+				--sa-amber: #d97706;
+				--sa-red: #e11d48;
+				--sa-pink: #db2777;
+				--sa-teal: #0d9488;
+				--sa-bar-off: #cbd5e1;
 				font-family: 'Inter', sans-serif;
-				color: #e2e8f0;
+				color: var(--sa-text);
 				margin-top: 10px;
 				max-width: 100%;
 				overflow-x: hidden;
 				box-sizing: border-box;
 			}
-			#cbi-jodu5174x * { box-sizing: border-box; }
+			@media (prefers-color-scheme: dark) {
+				#cbi-AOD311NK {
+					--sa-text: #e2e8f0;
+					--sa-heading: #f8fafc;
+					--sa-muted: #94a3b8;
+					--sa-border: rgba(255, 255, 255, 0.15);
+					--sa-row-border: rgba(255, 255, 255, 0.1);
+					--sa-card-bg: transparent;
+					--sa-accent: #38bdf8;
+					--sa-accent-bg: rgba(56, 189, 248, 0.12);
+					--sa-accent-border: rgba(56, 189, 248, 0.35);
+					--sa-brand: #60a5fa;
+					--sa-green: #4ade80;
+					--sa-amber: #fbbf24;
+					--sa-red: #f43f5e;
+					--sa-pink: #f472b6;
+					--sa-teal: #2dd4bf;
+					--sa-bar-off: #334155;
+				}
+			}
+			:root[data-darkmode="true"] #cbi-AOD311NK,
+			body.dark #cbi-AOD311NK {
+				--sa-text: #e2e8f0;
+				--sa-heading: #f8fafc;
+				--sa-muted: #94a3b8;
+				--sa-border: rgba(255, 255, 255, 0.15);
+				--sa-row-border: rgba(255, 255, 255, 0.1);
+				--sa-card-bg: transparent;
+				--sa-accent: #38bdf8;
+				--sa-accent-bg: rgba(56, 189, 248, 0.12);
+				--sa-accent-border: rgba(56, 189, 248, 0.35);
+				--sa-brand: #60a5fa;
+				--sa-green: #4ade80;
+				--sa-amber: #fbbf24;
+				--sa-red: #f43f5e;
+				--sa-pink: #f472b6;
+				--sa-teal: #2dd4bf;
+				--sa-bar-off: #334155;
+			}
+			#cbi-AOD311NK * { box-sizing: border-box; }
 
 			.sa-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
 			.sa-title-row { display: flex; align-items: center; gap: 15px; width: auto; }
 			.sa-header-actions { display: flex; align-items: center; gap: 8px; }
-			.sa-header-bar h2 { margin: 0; white-space: nowrap; line-height: 1; font-weight: 800; font-size: 24px; color: #f8fafc; }
+			.sa-header-bar h2 { margin: 0; white-space: nowrap; line-height: 1; font-weight: 800; font-size: 24px; color: var(--sa-heading); }
 
 			.sa-badge {
 				font-size: 13px;
 				font-weight: 500;
-				color: #38bdf8;
-				background: rgba(56,189,248,0.1);
-				border: 1px solid rgba(56,189,248,0.3);
+				color: var(--sa-accent);
+				background: var(--sa-accent-bg);
+				border: 1px solid var(--sa-accent-border);
 				padding: 4px 8px;
 				border-radius: 6px;
 				margin-left: 10px;
@@ -50,8 +105,8 @@ return view.extend({
 			}
 
 			.sa-uptime { display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; margin-top: 2px; }
-			.sa-uptime-label { font-size: 13px; color: #94a3b8; font-weight: 500; margin-right: 6px; }
-			.sa-uptime-val { font-size: 13px; font-weight: 600; color: #f8fafc; }
+			.sa-uptime-label { font-size: 13px; color: var(--sa-muted); font-weight: 500; margin-right: 6px; }
+			.sa-uptime-val { font-size: 13px; font-weight: 600; color: var(--sa-heading); }
 
 			.action-btn {
 				margin: 0 !important;
@@ -67,51 +122,53 @@ return view.extend({
 				cursor: pointer;
 				transition: all 0.15s ease;
 				border: none !important;
+				background-image: none !important;
+				text-shadow: none !important;
 				gap: 6px;
 			}
 
 			.btn-red {
-				background-color: #dc2626 !important;
+				background: #dc2626 !important;
 				border: 1px solid #b91c1c !important;
-				box-shadow: 0 0 8px rgba(220, 38, 38, 0.4) !important;
+				box-shadow: 0 1px 4px rgba(220, 38, 38, 0.35) !important;
 				color: #ffffff !important;
 			}
 			.btn-red:hover {
-				background-color: #b91c1c !important;
-				box-shadow: 0 0 12px rgba(220, 38, 38, 0.6) !important;
+				background: #b91c1c !important;
+				box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5) !important;
 			}
 
 			.btn-blue {
-				background-color: #0284c7 !important;
+				background: #0284c7 !important;
 				border: 1px solid #0369a1 !important;
-				box-shadow: 0 0 8px rgba(2, 132, 199, 0.4) !important;
+				box-shadow: 0 1px 4px rgba(2, 132, 199, 0.35) !important;
 				color: #ffffff !important;
 			}
 			.btn-blue:hover {
-				background-color: #0369a1 !important;
-				box-shadow: 0 0 12px rgba(2, 132, 199, 0.6) !important;
+				background: #0369a1 !important;
+				box-shadow: 0 2px 8px rgba(2, 132, 199, 0.5) !important;
 			}
 
 			.btn-green {
-				background-color: #16a34a !important;
+				background: #16a34a !important;
 				border: 1px solid #15803d !important;
-				box-shadow: 0 0 8px rgba(22, 163, 74, 0.4) !important;
+				box-shadow: 0 1px 4px rgba(22, 163, 74, 0.35) !important;
 				color: #ffffff !important;
 			}
 			.btn-green:hover {
-				background-color: #15803d !important;
-				box-shadow: 0 0 12px rgba(22, 163, 74, 0.6) !important;
+				background: #15803d !important;
+				box-shadow: 0 2px 8px rgba(22, 163, 74, 0.5) !important;
 			}
 
 			.btn-grey {
-				background-color: #4b5563 !important;
+				background: #4b5563 !important;
 				border: 1px solid #374151 !important;
-				box-shadow: 0 0 8px rgba(75, 85, 99, 0.4) !important;
+				box-shadow: 0 1px 4px rgba(75, 85, 99, 0.35) !important;
 				color: #ffffff !important;
 			}
 			.btn-grey:hover {
-				background-color: #374151 !important;
-				box-shadow: 0 0 12px rgba(75, 85, 99, 0.6) !important;
+				background: #374151 !important;
+				box-shadow: 0 2px 8px rgba(75, 85, 99, 0.5) !important;
 			}
 
 			.sa-grid-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin-bottom: 20px; }
@@ -120,24 +177,24 @@ return view.extend({
 				padding: 16px 15px;
 				text-align: center;
 				border-radius: 12px;
-				background: transparent;
-				border: 1px solid rgba(255, 255, 255, 0.15);
+				background: var(--sa-card-bg);
+				border: 1px solid var(--sa-border);
 			}
 
 			.sa-icon { width: 42px; height: 42px; margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; }
-			.sa-card h2 { margin: 6px 0; font-size: 22px; font-weight: 700; }
-			.sa-card span { font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; color: #94a3b8; }
+			.sa-card h2 { margin: 6px 0; font-size: 22px; font-weight: 700; color: var(--sa-heading); }
+			.sa-card span { font-size: 12px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; color: var(--sa-muted); }
 
 			.sa-grid-mid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 20px; }
 
 			.sa-grid-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; margin-bottom: 20px; }
 			.sa-grid-bot > .cbi-section { display: flex; flex-direction: column; }
 
-			.cbi-section h3 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: #f8fafc; margin-bottom: 12px; }
+			.cbi-section h3 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: var(--sa-heading); margin-bottom: 12px; }
 
 			.sa-transparent-node {
-				background: transparent;
-				border: 1px solid rgba(255, 255, 255, 0.15);
+				background: var(--sa-card-bg);
+				border: 1px solid var(--sa-border);
 				border-radius: 8px;
 				overflow: hidden;
 				flex: 1;
@@ -145,20 +202,20 @@ return view.extend({
 				flex-direction: column;
 			}
 			.sa-table { width: 100%; flex: 1; border-collapse: collapse; }
-			.sa-tr { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+			.sa-tr { border-bottom: 1px solid var(--sa-row-border); }
 			.sa-tr:last-child { border-bottom: none; }
 
 			.sa-td { padding: 10px 14px; font-size: 13px; }
-			.sa-td.left { font-weight: 500; color: #94a3b8; width: 45%; }
-			.sa-td.right { text-align: right; font-weight: 600; width: 55%; color: #e2e8f0; }
+			.sa-td.left { font-weight: 500; color: var(--sa-muted); width: 45%; }
+			.sa-td.right { text-align: right; font-weight: 600; width: 55%; color: var(--sa-text); }
 			.val-highlight { font-size: 14px; font-family: monospace; }
 
 			.badge-active-cell {
 				font-size: 11px !important;
 				font-weight: 700 !important;
-				color: #38bdf8 !important;
-				background: rgba(56, 189, 248, 0.15) !important;
-				border: 1px solid rgba(56, 189, 248, 0.4) !important;
+				color: var(--sa-accent) !important;
+				background: var(--sa-accent-bg) !important;
+				border: 1px solid var(--sa-accent-border) !important;
 				padding: 4px 10px !important;
 				border-radius: 6px !important;
 				display: inline-block;
@@ -192,13 +249,13 @@ return view.extend({
 
 		var container = document.createElement('div');
 		container.className = 'cbi-map';
-		container.id = 'cbi-jodu5174x';
+		container.id = 'cbi-AOD311NK';
 		container.innerHTML = `
 			<div class="sa-header-bar">
 				<div class="sa-title-row">
 					<h2 name="content">
 						5G Dashboard
-						<span class="sa-badge" id="ui-model-badge">JODU5174x</span>
+						<span class="sa-badge" id="ui-model-badge">5G32-A</span>
 					</h2>
 					<div class="sa-uptime">
 						<span class="sa-uptime-label">Uptime:</span>
@@ -211,7 +268,7 @@ return view.extend({
 						<svg style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
 						<span id="ui-toggle-label" style="color:#ffffff !important;">On</span>
 					</button>
-					<button class="btn action-btn btn-red" id="odu-reboot-btn">
+					<button class="btn action-btn btn-red" id="odu-reboot-btn" disabled title="ODU reboot is disabled until the 5G32-A reboot endpoint is validated" style="opacity:0.5;cursor:not-allowed;">
 						<svg style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
 						<span style="color:#ffffff !important;">Reboot</span>
 					</button>
@@ -225,36 +282,36 @@ return view.extend({
 			<div class="sa-grid-top">
 				<div class="cbi-section-node sa-card">
 					<div class="sa-icon">
-						<img src="${L.resource('jodu5174x/jio-logo.png')}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));" alt="Jio Logo" onerror="this.style.display='none'">
+						<img src="${L.resource('AOD311NK/jio-logo.png')}" style="width: 48px; height: 48px; border-radius: 50%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));" alt="Jio Logo" onerror="this.style.display='none'">
 					</div>
-					<h2 style="color: #60a5fa; text-shadow: 0 0 15px rgba(96,165,250,0.4);">JioTrue 5G</h2>
+					<h2 style="color: var(--sa-brand);">JioTrue 5G</h2>
 					<span id="ui-top-mode">--</span>
 				</div>
 				<div class="cbi-section-node sa-card">
 					<div class="sa-icon" id="icon-sig">
 						<svg viewBox="0 0 24 24" fill="none" width="36" height="36">
-							<rect x="2" y="16" width="3" height="6" rx="1.5" fill="#334155"/>
-							<rect x="7" y="12" width="3" height="10" rx="1.5" fill="#334155"/>
-							<rect x="12" y="8" width="3" height="14" rx="1.5" fill="#334155"/>
-							<rect x="17" y="4" width="3" height="18" rx="1.5" fill="#334155"/>
+							<rect x="2" y="16" width="3" height="6" rx="1.5" fill="var(--sa-bar-off)"/>
+							<rect x="7" y="12" width="3" height="10" rx="1.5" fill="var(--sa-bar-off)"/>
+							<rect x="12" y="8" width="3" height="14" rx="1.5" fill="var(--sa-bar-off)"/>
+							<rect x="17" y="4" width="3" height="18" rx="1.5" fill="var(--sa-bar-off)"/>
 						</svg>
 					</div>
 					<h2 id="ui-sig-pct">--%</h2><span>Signal Quality</span>
 				</div>
 				<div class="cbi-section-node sa-card">
 					<div class="sa-icon" id="icon-conn">
-						<svg viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M17.31 17.31A10.43 10.43 0 0 1 12 19c-7 0-10-7-10-7a13.23 13.23 0 0 1 7.58-6.19"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C11.69 18.75 10 18.24 10 17v-2.34"/><path d="m2 2 20 20"/></svg>
+						<svg viewBox="0 0 24 24" fill="none" stroke="var(--sa-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M17.31 17.31A10.43 10.43 0 0 1 12 19c-7 0-10-7-10-7a13.23 13.23 0 0 1 7.58-6.19"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C11.69 18.75 10 18.24 10 17v-2.34"/><path d="m2 2 20 20"/></svg>
 					</div>
-					<h2 id="ui-state" style="color: #f43f5e; text-shadow: 0 0 15px rgba(244,63,94,0.4);">LINK DOWN</h2><span>Connection</span>
+					<h2 id="ui-state" style="color: var(--sa-red);">LINK DOWN</h2><span>Connection</span>
 				</div>
 			</div>
 
 			<div class="sa-grid-mid">
 				<div class="cbi-section-node sa-card" style="padding: 12px 15px; display: flex; justify-content: space-evenly; align-items: center; flex-direction: row; flex-wrap: wrap;">
-					<div style="font-weight: 600; color: #f8fafc; font-size: 14px;">Data Usage (Session)</div>
+					<div style="font-weight: 600; color: var(--sa-heading); font-size: 14px;">Data Usage (Session)</div>
 					<div style="display: flex; gap: 30px;">
-						<div style="text-align: center;"><span style="font-size: 11px; color:#94a3b8;">DOWNLOAD</span> <b id="ui-rx-bytes" style="font-size: 16px; color: #4ade80;">--</b></div>
-						<div style="text-align: center;"><span style="font-size: 11px; color:#94a3b8;">UPLOAD</span> <b id="ui-tx-bytes" style="font-size: 16px; color: #38bdf8;">--</b></div>
+						<div style="text-align: center;"><span style="font-size: 11px; color: var(--sa-muted);">DOWNLOAD</span> <b id="ui-rx-bytes" style="font-size: 16px; color: var(--sa-green);">--</b></div>
+						<div style="text-align: center;"><span style="font-size: 11px; color: var(--sa-muted);">UPLOAD</span> <b id="ui-tx-bytes" style="font-size: 16px; color: var(--sa-accent);">--</b></div>
 					</div>
 				</div>
 			</div>
@@ -273,8 +330,8 @@ return view.extend({
 							<tr class="sa-tr"><td class="sa-td left">BLER</td><td class="sa-td right val-highlight" id="ui-bler">--</td></tr>
 							<tr class="sa-tr"><td class="sa-td left">MIMO</td><td class="sa-td right val-highlight" id="ui-mimo">--</td></tr>
 							<tr class="sa-tr"><td class="sa-td left">RSRP</td><td class="sa-td right val-highlight" id="ui-rsrp">--</td></tr>
-							<tr class="sa-tr"><td class="sa-td left">RSRQ</td><td class="sa-td right val-highlight" id="ui-rsrq" style="color: #f472b6;">--</td></tr>
-							<tr class="sa-tr"><td class="sa-td left">SINR</td><td class="sa-td right val-highlight" id="ui-sinr" style="color: #38bdf8;">--</td></tr>
+							<tr class="sa-tr"><td class="sa-td left">RSRQ</td><td class="sa-td right val-highlight" id="ui-rsrq" style="color: var(--sa-pink);">--</td></tr>
+							<tr class="sa-tr"><td class="sa-td left">SINR</td><td class="sa-td right val-highlight" id="ui-sinr" style="color: var(--sa-accent);">--</td></tr>
 						</table>
 					</div>
 				</div>
@@ -292,7 +349,7 @@ return view.extend({
 							<tr class="sa-tr"><td class="sa-td left">BLER</td><td class="sa-td right val-highlight" id="ui-scc-bler">NA</td></tr>
 							<tr class="sa-tr"><td class="sa-td left">MIMO</td><td class="sa-td right val-highlight" id="ui-scc-mimo">NA</td></tr>
 							<tr class="sa-tr"><td class="sa-td left">RSRP</td><td class="sa-td right val-highlight" id="ui-scc-rsrp">NA</td></tr>
-							<tr class="sa-tr"><td class="sa-td left">RSRQ</td><td class="sa-td right val-highlight" id="ui-scc-rsrq" style="color: #f472b6;">NA</td></tr>
+							<tr class="sa-tr"><td class="sa-td left">RSRQ</td><td class="sa-td right val-highlight" id="ui-scc-rsrq" style="color: var(--sa-pink);">NA</td></tr>
 						</table>
 					</div>
 				</div>
@@ -306,9 +363,9 @@ return view.extend({
 		}
 
 		function modelFromSoftversion(sv) {
-			if (!sv) return 'JODU5174x';
+			if (!sv) return '5G32-A';
 			var m = sv.split('_REL_')[0];
-			return m || 'JODU5174x';
+			return m || '5G32-A';
 		}
 
 		function isFDDBand(band) {
@@ -327,7 +384,7 @@ return view.extend({
 
 		function openConfirmModal(title, msg, onConfirm) {
 			var body = document.createElement('div');
-			body.innerHTML = `<div style="padding: 10px 0; color: #e2e8f0; font-size: 14px;">${msg}</div>`;
+			body.innerHTML = `<div style="padding: 10px 0; font-size: 14px;">${msg}</div>`;
 
 			var btnWrap = document.createElement('div');
 			btnWrap.className = 'right';
@@ -354,11 +411,11 @@ return view.extend({
 		}
 
 		function openSettingsModal() {
-			uci.unload('jodu5174x');
-			uci.load('jodu5174x').then(function () {
-				var host = uci.get('jodu5174x', 'main', 'host') || '192.168.225.1';
-				var user = uci.get('jodu5174x', 'main', 'username') || 'Anish';
-				var pass = uci.get('jodu5174x', 'main', 'password') || '';
+			uci.unload('AOD311NK');
+			uci.load('AOD311NK').then(function () {
+				var host = uci.get('AOD311NK', 'main', 'host') || '10.100.200.1';
+				var user = uci.get('AOD311NK', 'main', 'username') || 'admin';
+				var pass = uci.get('AOD311NK', 'main', 'password') || '';
 
 				var body = document.createElement('div');
 				body.innerHTML = `
@@ -397,14 +454,14 @@ return view.extend({
 				btnSave.style.marginLeft = '8px';
 				btnSave.innerText = 'Save & Apply';
 				btnSave.onclick = function () {
-					var newHost = (document.getElementById('cfg-host') ? document.getElementById('cfg-host').value.trim() : '') || '192.168.225.1';
+					var newHost = (document.getElementById('cfg-host') ? document.getElementById('cfg-host').value.trim() : '') || '10.100.200.1';
 					var newUser = (document.getElementById('cfg-user') ? document.getElementById('cfg-user').value.trim() : '');
 					var newPass = (document.getElementById('cfg-pass') ? document.getElementById('cfg-pass').value.trim() : '');
 
 					btnSave.innerText = 'Applying...';
 					btnSave.disabled = true;
 
-					fs.exec_direct('/usr/libexec/jodu5174x-save.sh', [
+					fs.exec_direct('/usr/libexec/AOD311NK-save.sh', [
 						'host', newHost, 'username', newUser, 'password', newPass
 					]).then(function (res) {
 						var r;
@@ -423,7 +480,7 @@ return view.extend({
 				btnWrap.appendChild(btnSave);
 
 				body.appendChild(btnWrap);
-				ui.showModal('Settings (JODU5174x)', [body]);
+				ui.showModal('Settings (ODU)', [body]);
 			});
 		}
 
@@ -436,17 +493,17 @@ return view.extend({
 			toggleLabel.innerText = isOn ? 'On' : 'Off';
 		}
 
-		uci.load('jodu5174x').then(function () {
-			var en = uci.get('jodu5174x', 'main', 'enabled');
+		uci.load('AOD311NK').then(function () {
+			var en = uci.get('AOD311NK', 'main', 'enabled');
 			paintToggle(en !== '0');
 		});
 
 		toggleBtn.addEventListener('click', function () {
 			toggleBtn.disabled = true;
-			uci.load('jodu5174x').then(function () {
-				var cur = uci.get('jodu5174x', 'main', 'enabled');
+			uci.load('AOD311NK').then(function () {
+				var cur = uci.get('AOD311NK', 'main', 'enabled');
 				var next = (cur === '0') ? '1' : '0';
-				return fs.exec_direct('/usr/libexec/jodu5174x-save.sh', ['enabled', next]);
+				return fs.exec_direct('/usr/libexec/AOD311NK-save.sh', ['enabled', next]);
 			}).then(function (res) {
 				var r;
 				try { r = JSON.parse(res.trim()); } catch (e) { r = { result: false, error: 'parse error' }; }
@@ -467,24 +524,13 @@ return view.extend({
 
 		var rebootBtn = container.querySelector('#odu-reboot-btn');
 		rebootBtn.addEventListener('click', function () {
-			openConfirmModal(
-				'Reboot ODU',
-				'This reboots the <b>JODU51740/51741 ODU</b> itself. The 5G connection will drop for a minute or two while it restarts, and this dashboard will refresh automatically once it\'s back. Continue?',
-				function () {
-					rebootInProgress = true;
-					rebootBtn.disabled = true;
-					rebootBtn.innerHTML = '<svg class="sa-spin" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg><span style="color:#ffffff !important;">Rebooting\u2026</span>';
-
-					ui.addNotification(null, E('p', 'Rebooting the ODU\u2026'), 'info');
-					fs.exec_direct('/usr/libexec/jodu5174x-reboot.sh', []).catch(function (e) {});
-				}
-			);
+			ui.addNotification(null, E('p', 'ODU reboot is disabled until the 5G32-A reboot endpoint is validated.'), 'warning');
 		});
 
 		poll.add(function () {
 			if (isConfiguring) return;
 
-			return fs.exec_direct('/usr/libexec/jodu5174x-data.sh', []).then(function (res) {
+			return fs.exec_direct('/usr/libexec/AOD311NK-data.sh', []).then(function (res) {
 				if (isConfiguring) return;
 
 				try {
@@ -494,9 +540,9 @@ return view.extend({
 					var ethEl = document.getElementById('ui-eth-link');
 					if (ethEl) {
 						var eth = payload.eth_link;
-						if (eth === 'down') { ethEl.innerText = 'DOWN'; ethEl.style.color = '#f43f5e'; }
+						if (eth === 'down') { ethEl.innerText = 'DOWN'; ethEl.style.color = 'var(--sa-red)'; }
 						else if (!eth || eth === 'unknown') { ethEl.innerText = '--'; ethEl.style.color = ''; }
-						else { ethEl.innerText = (eth === 'up' ? 'UP' : eth); ethEl.style.color = '#4ade80'; }
+						else { ethEl.innerText = (eth === 'up' ? 'UP' : eth); ethEl.style.color = 'var(--sa-green)'; }
 					}
 
 					if (rebootInProgress && payload.netstatus && !payload.error) {
@@ -514,11 +560,11 @@ return view.extend({
 							if (stateEl) {
 								stateEl.className = '';
 								stateEl.innerText = 'DISABLED';
-								stateEl.style.color = '#94a3b8';
+								stateEl.style.color = 'var(--sa-muted)';
 								stateEl.style.textShadow = 'none';
 							}
 							if (iconEl) {
-								iconEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>';
+								iconEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--sa-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>';
 							}
 							return;
 						}
@@ -526,22 +572,22 @@ return view.extend({
 							if (stateEl) {
 								stateEl.className = '';
 								stateEl.innerText = 'REBOOTING\u2026';
-								stateEl.style.color = '#38bdf8';
-								stateEl.style.textShadow = '0 0 15px rgba(56,189,248,0.4)';
+								stateEl.style.color = 'var(--sa-accent)';
+								stateEl.style.textShadow = 'none';
 							}
 							if (iconEl) {
-								iconEl.innerHTML = '<svg class="sa-spin" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" width="36" height="36"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>';
+								iconEl.innerHTML = '<svg class="sa-spin" viewBox="0 0 24 24" fill="none" stroke="var(--sa-accent)" stroke-width="2" stroke-linecap="round" width="36" height="36"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>';
 							}
 							return;
 						}
 						if (stateEl) {
 							stateEl.className = '';
 							stateEl.innerText = 'LINK DOWN';
-							stateEl.style.color = '#f43f5e';
-							stateEl.style.textShadow = '0 0 15px rgba(244,63,94,0.4)';
+							stateEl.style.color = 'var(--sa-red)';
+							stateEl.style.textShadow = 'none';
 						}
 						if (iconEl) {
-							iconEl.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M17.31 17.31A10.43 10.43 0 0 1 12 19c-7 0-10-7-10-7a13.23 13.23 0 0 1 7.58-6.19"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C11.69 18.75 10 18.24 10 17v-2.34"/><path d="m2 2 20 20"/></svg>';
+							iconEl.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--sa-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M17.31 17.31A10.43 10.43 0 0 1 12 19c-7 0-10-7-10-7a13.23 13.23 0 0 1 7.58-6.19"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C11.69 18.75 10 18.24 10 17v-2.34"/><path d="m2 2 20 20"/></svg>';
 						}
 						return;
 					}
@@ -556,22 +602,22 @@ return view.extend({
 						if (stateEl) {
 							stateEl.className = '';
 							stateEl.innerText = 'PROVISIONING';
-							stateEl.style.color = '#2dd4bf';
-							stateEl.style.textShadow = '0 0 15px rgba(45,212,191,0.4)';
+							stateEl.style.color = 'var(--sa-teal)';
+							stateEl.style.textShadow = 'none';
 						}
 						if (iconEl) {
-							iconEl.innerHTML = '<svg class="sa-spin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="#2dd4bf"/></svg>';
+							iconEl.innerHTML = '<svg class="sa-spin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--sa-teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="var(--sa-teal)"/></svg>';
 						}
 					} else if (stateEl) {
 						stateEl.className = '';
 						stateEl.innerText = attached ? 'LINK ACTIVE' : (fmt(n.sim_card_state) || 'DOWN').toUpperCase();
-						stateEl.style.color = attached ? '#4ade80' : '#f43f5e';
-						stateEl.style.textShadow = attached ? '0 0 15px rgba(74,222,128,0.4)' : '0 0 15px rgba(244,63,94,0.4)';
+						stateEl.style.color = attached ? 'var(--sa-green)' : 'var(--sa-red)';
+						stateEl.style.textShadow = 'none';
 
 						if (iconEl) {
 							iconEl.innerHTML = attached
-								? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
-								: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M17.31 17.31A10.43 10.43 0 0 1 12 19c-7 0-10-7-10-7a13.23 13.23 0 0 1 7.58-6.19"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C11.69 18.75 10 18.24 10 17v-2.34"/><path d="m2 2 20 20"/></svg>';
+								? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--sa-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'
+								: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--sa-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M17.31 17.31A10.43 10.43 0 0 1 12 19c-7 0-10-7-10-7a13.23 13.23 0 0 1 7.58-6.19"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C11.69 18.75 10 18.24 10 17v-2.34"/><path d="m2 2 20 20"/></svg>';
 						}
 					}
 
@@ -597,22 +643,22 @@ return view.extend({
 					if (uiBler) {
 						uiBler.innerText = blerVal;
 						var blerNum = parseFloat(blerVal);
-						uiBler.style.color = (isNaN(blerNum) || blerNum === 0) ? '#4ade80' : (blerNum >= 10 ? '#f43f5e' : '#fbbf24');
+						uiBler.style.color = (isNaN(blerNum) || blerNum === 0) ? 'var(--sa-green)' : (blerNum >= 10 ? 'var(--sa-red)' : 'var(--sa-amber)');
 					}
 
 					var rsrp = parseInt(n.rsrp, 10); if (isNaN(rsrp)) rsrp = -130;
 					var rsrq = parseInt(n.rsrq, 10); if (isNaN(rsrq)) rsrq = -20;
 					var sinr = parseInt(n.sinr, 10); if (isNaN(sinr)) sinr = 0;
 
-					var rsrpCol = rsrp >= -85 ? '#4ade80' : (rsrp >= -100 ? '#fbbf24' : '#f43f5e');
+					var rsrpCol = rsrp >= -85 ? 'var(--sa-green)' : (rsrp >= -100 ? 'var(--sa-amber)' : 'var(--sa-red)');
 					var uiRsrp = document.getElementById('ui-rsrp');
 					if (uiRsrp) { uiRsrp.innerText = (n.rsrp !== undefined ? rsrp + ' dBm' : '--'); uiRsrp.style.color = rsrpCol; }
 
-					var rsrqCol = rsrq >= -9 ? '#4ade80' : (rsrq >= -13 ? '#fbbf24' : '#f43f5e');
+					var rsrqCol = rsrq >= -9 ? 'var(--sa-green)' : (rsrq >= -13 ? 'var(--sa-amber)' : 'var(--sa-red)');
 					var uiRsrq = document.getElementById('ui-rsrq');
 					if (uiRsrq) { uiRsrq.innerText = (n.rsrq !== undefined ? rsrq + ' dB' : '--'); uiRsrq.style.color = rsrqCol; }
 
-					var sinrCol = sinr >= 15 ? '#4ade80' : (sinr >= 5 ? '#fbbf24' : '#f43f5e');
+					var sinrCol = sinr >= 15 ? 'var(--sa-green)' : (sinr >= 5 ? 'var(--sa-amber)' : 'var(--sa-red)');
 					var uiSinr = document.getElementById('ui-sinr');
 					if (uiSinr) { uiSinr.innerText = (n.sinr !== undefined ? sinr + ' dB' : '--'); uiSinr.style.color = sinrCol; }
 
@@ -622,7 +668,7 @@ return view.extend({
 					var sigQuality = Math.round((qRsrp * 0.6) + (qRsrq * 0.2) + (qSinr * 0.2));
 					if (isNaN(sigQuality)) sigQuality = 0;
 
-					var qCol = sigQuality >= 70 ? '#4ade80' : (sigQuality >= 40 ? '#fbbf24' : '#f43f5e');
+					var qCol = sigQuality >= 70 ? 'var(--sa-green)' : (sigQuality >= 40 ? 'var(--sa-amber)' : 'var(--sa-red)');
 					var sigEl = document.getElementById('ui-sig-pct');
 					if (sigEl) {
 						sigEl.innerText = sigQuality + '%';
@@ -640,7 +686,7 @@ return view.extend({
 					var sigSvg = '<svg viewBox="0 0 24 24" fill="none" width="36" height="36">';
 					var xs = [2, 7, 12, 17];
 					for (var i = 0; i < 4; i++) {
-						var fCol = (i < activeBars) ? '#38bdf8' : '#334155';
+						var fCol = (i < activeBars) ? 'var(--sa-accent)' : 'var(--sa-bar-off)';
 						sigSvg += '<rect x="' + xs[i] + '" y="' + barSpecs[i].y + '" width="3" height="' + barSpecs[i].h + '" rx="1.5" fill="' + fCol + '"/>';
 					}
 					sigSvg += '</svg>';
@@ -653,7 +699,7 @@ return view.extend({
 					if (uiTx) uiTx.innerText = fmt(ds.upData);
 
 					if (n.arfcn_sec && n.arfcn_sec !== 'NA') {
-						el = document.getElementById('ui-ca-status'); if (el) { el.innerText = 'Active (CA)'; el.style.color = '#03dac6'; }
+						el = document.getElementById('ui-ca-status'); if (el) { el.innerText = 'Active (CA)'; el.style.color = 'var(--sa-teal)'; }
 						el = document.getElementById('ui-scc-band'); if (el) el.innerText = fmt(n.band_sec);
 						el = document.getElementById('ui-scc-bw'); if (el) el.innerText = withUnit(n.band_width_sec, 'MHz') || 'NA';
 						el = document.getElementById('ui-scc-arfcn'); if (el) el.innerText = fmt(n.arfcn_sec);
@@ -665,7 +711,7 @@ return view.extend({
 						var sbler = n.bler_dl_sec !== undefined ? (parseFloat(n.bler_dl_sec) * 100).toFixed(2) + '%' : 'NA';
 						el = document.getElementById('ui-scc-bler'); if (el) el.innerText = sbler;
 					} else {
-						el = document.getElementById('ui-ca-status'); if (el) { el.innerText = 'Inactive'; el.style.color = '#94a3b8'; }
+						el = document.getElementById('ui-ca-status'); if (el) { el.innerText = 'Inactive'; el.style.color = 'var(--sa-muted)'; }
 						['ui-scc-band', 'ui-scc-bw', 'ui-scc-arfcn', 'ui-scc-pcid', 'ui-scc-mod', 'ui-scc-mimo', 'ui-scc-rsrp', 'ui-scc-rsrq', 'ui-scc-bler'].forEach(function (id) {
 							var e = document.getElementById(id); if (e) e.innerText = 'NA';
 						});

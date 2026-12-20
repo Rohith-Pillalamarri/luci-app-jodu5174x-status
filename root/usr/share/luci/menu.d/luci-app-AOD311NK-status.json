@@ -1,0 +1,10 @@
+{
+	"admin/cellular_status/AOD311NK": {
+		"title": "ODU 5G Dashboard",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "AOD311NK/status"
+		}
+	}
+}

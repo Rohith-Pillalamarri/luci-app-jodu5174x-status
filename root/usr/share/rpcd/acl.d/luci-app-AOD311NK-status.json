@@ -1,0 +1,31 @@
+{
+	"luci-app-AOD311NK-status": {
+		"description": "Grant access to 5G32-A status/reboot/save scripts and settings",
+		"read": {
+			"file": {
+				"/usr/libexec/AOD311NK-data.sh": [
+					"exec"
+				]
+			},
+			"uci": [
+				"AOD311NK"
+			]
+		},
+		"write": {
+			"file": {
+				"/usr/libexec/AOD311NK-data.sh": [
+					"exec"
+				],
+				"/usr/libexec/AOD311NK-reboot.sh": [
+					"exec"
+				],
+				"/usr/libexec/AOD311NK-save.sh": [
+					"exec"
+				]
+			},
+			"uci": [
+				"AOD311NK"
+			]
+		}
+	}
+}
