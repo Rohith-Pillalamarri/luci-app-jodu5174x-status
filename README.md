@@ -1,4 +1,4 @@
-# luci-app-AOD311NK-status
+# OpenWRT Luci-app-AOD311NK-status 5G ODU
 
 A LuCI dashboard for the **Nokia 5G32-A (AOD311NK)** 5G ODU, derived from
 [`anishthevictorious/luci-app-jodu5174x-status`](https://github.com/anishthevictorious/luci-app-jodu5174x-status).
@@ -31,9 +31,9 @@ dashboard's settings panel:
 
 | Option     | Description                     | Default        |
 | ---------- | ------------------------------- | -------------- |
-| `host`     | ODU IP address                  | `10.100.200.1` |
+| `host`     | ODU IP address                  | `Local IP eg 192.168.1.1` |
 | `username` | ODU WebUI login username        | `admin`        |
-| `password` | ODU WebUI login password        | empty          |
+| `password` | ODU WebUI login password        |           |
 | `enabled`  | Enable dashboard data polling   | `1`            |
 
 On first use, set the ODU host, username and password in the settings panel.
